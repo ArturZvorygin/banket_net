@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container adminka">
+        <h2>Админ панель</h2>
+        
+        <!-- Уведомление (демо) -->
+        <div class="notification success" style="display: none;">
+            <p>Статус заявки #5 изменен</p>
+            <button onclick="this.parentElement.style.display='none'">OK</button>
+        </div>
+        
+        <!-- Информация об администраторе -->
+        <div class="user-info">
+            <p><strong>Администратор: Admin26</strong></p>
+            <a href="login.html" class="nav-btn logout" style="margin-top: 10px;">Выйти</a>
+        </div>
+        
+        <!-- Фильтры -->
+        <div class="filters">
+            <div class="filter-row">
+                <label>Статус</label>
+                <select>
+                    <option>Все статусы</option>
+                    <option>Новая</option>
+                    <option>Банкет назначен</option>
+                    <option>Банкет завершен</option>
+                </select>
+            </div>
+            
+            <div class="filter-row">
+                <label>Помещение</label>
+                <select>
+                    <option>Все помещения</option>
+                    <option>Зал</option>
+                    <option>Ресторан</option>
+                    <option>Летняя веранда</option>
+                    <option>Закрытая веранда</option>
+                </select>
+            </div>
+            
+            <div class="filter-row">
+                <label>Дата банкета</label>
+                <input type="date">
+            </div>
+            
+            <div class="filter-buttons">
+                <button>Применить</button>
+                <button class="reset">Сброс</button>
+            </div>
+        </div>
+        
+        <!-- Информация о пагинации -->
+        <div class="pagination-info">
+            Всего: 12 заявок | Страница 1 из 2
+        </div>
+        
+        <!-- Таблица заявок -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                        <th>ФИО</th>
+                        <th>Помещение</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Отзыв</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>ivanov</td>
+                        <td>Иванов И.</td>
+                        <td>Ресторан</td>
+                        <td>15.06.26</td>
+                        <td>
+                            <select class="status-select">
+                                <option selected>Новая</option>
+                                <option>Назначен</option>
+                                <option>Завершен</option>
+                            </select>
+                            <button class="status-btn">OK</button>
+                        </td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>petrov</td>
+                        <td>Петров П.</td>
+                        <td>Зал</td>
+                        <td>20.06.26</td>
+                        <td>
+                            <select class="status-select">
+                                <option>Новая</option>
+                                <option selected>Назначен</option>
+                                <option>Завершен</option>
+                            </select>
+                            <button class="status-btn">OK</button>
+                        </td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>sidorov</td>
+                        <td>Сидоров С.</td>
+                        <td>Веранда</td>
+                        <td>10.06.26</td>
+                        <td>
+                            <select class="status-select">
+                                <option>Новая</option>
+                                <option>Назначен</option>
+                                <option selected>Завершен</option>
+                            </select>
+                            <button class="status-btn">OK</button>
+                        </td>
+                        <td>
+                            <details>
+                                <summary>Отзыв</summary>
+                                <p>Все отлично!</p>
+                            </details>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>smirnov</td>
+                        <td>Смирнов А.</td>
+                        <td>Ресторан</td>
+                        <td>05.07.26</td>
+                        <td>
+                            <select class="status-select">
+                                <option selected>Новая</option>
+                                <option>Назначен</option>
+                                <option>Завершен</option>
+                            </select>
+                            <button class="status-btn">OK</button>
+                        </td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>kozlov</td>
+                        <td>Козлов К.</td>
+                        <td>Зал</td>
+                        <td>18.06.26</td>
+                        <td>
+                            <select class="status-select">
+                                <option>Новая</option>
+                                <option>Назначен</option>
+                                <option selected>Завершен</option>
+                            </select>
+                            <button class="status-btn">OK</button>
+                        </td>
+                        <td>
+                            <span style="color: orange;">Ожидает</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Пагинация -->
+        <div class="pagination">
+            <a href="#">«</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">»</a>
+        </div>
+        
+        <!-- Кнопка выхода -->
+        <div class="nav-links">
+            <a href="login.html">Выйти</a>
+        </div>
+    </div>
+    
+    <script>
+    // Демо-функция для уведомлений
+    document.querySelectorAll('.status-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const notification = document.querySelector('.notification');
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        });
+    });
+    </script>
+</body>
+</html>

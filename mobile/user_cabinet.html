@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Личный кабинет</h2>
+        
+        <!-- Информация о пользователе -->
+        <div class="user-info">
+            <p><strong>Иванов Иван</strong></p>
+            <p>Логин: ivan123</p>
+            <p>Телефон: +7 999 123-45-67</p>
+            <p>Email: ivan@mail.ru</p>
+        </div>
+        
+        <!-- Навигация -->
+        <div class="nav-buttons">
+            <a href="create_booking.html" class="nav-btn">Заявка</a>
+            <a href="login.html" class="nav-btn logout">Выйти</a>
+        </div>
+        
+        <!-- Слайдер -->
+        <h3>Наши помещения</h3>
+        <div class="slider-wrapper">
+            <div class="slider-container">
+                <div class="slide">
+                    <img src="image/slide1.png" alt="Зал">
+                    <p>Банкетный зал</p>
+                </div>
+                <div class="slide">
+                    <img src="image/slide2.png" alt="Ресторан">
+                    <p>Ресторан</p>
+                </div>
+                <div class="slide">
+                    <img src="image/slide3.png" alt="Летняя веранда">
+                    <p>Летняя веранда</p>
+                </div>
+                <div class="slide">
+                    <img src="image/slide4.png" alt="Закрытая веранда">
+                    <p>Закрытая веранда</p>
+                </div>
+            </div>
+            <button class="slider-prev">←</button>
+            <button class="slider-next">→</button>
+        </div>
+        
+        <!-- История заявок -->
+        <h3>Мои заявки</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Помещение</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Отзыв</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Ресторан</td>
+                        <td>15.06.2026</td>
+                        <td class="status-new">Новая</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Зал</td>
+                        <td>10.05.2026</td>
+                        <td class="status-assigned">Назначен</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Веранда</td>
+                        <td>01.04.2026</td>
+                        <td class="status-completed">Завершен</td>
+                        <td>
+                            <details>
+                                <summary>Отзыв</summary>
+                                <p>Всё отлично!</p>
+                            </details>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Зал</td>
+                        <td>20.03.2026</td>
+                        <td class="status-completed">Завершен</td>
+                        <td>
+                            <form class="review-form">
+                                <textarea placeholder="Ваш отзыв..."></textarea>
+                                <button type="submit">Отправить</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="nav-links">
+            <a href="create_booking.html">Создать заявку</a> | 
+            <a href="login.html">Выйти</a>
+        </div>
+    </div>
+    
+    <script src="js/slider.js"></script>
+</body>
+</html>

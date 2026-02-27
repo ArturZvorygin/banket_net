@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Регистрация</h2>
+        
+        
+        
+        <form>
+            <div class="form-group">
+                <label for="login">Логин</label>
+                <input type="text" id="login" placeholder="Латинские буквы и цифры">
+                <div class="help-text">минимум 6 символов</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" placeholder="Не менее 8 символов">
+                <div class="help-text">минимум 8 символов</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="full_name">ФИО</label>
+                <input type="text" id="full_name" placeholder="Иванов Иван Иванович">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <div class="phone-wrapper">
+                    <span class="phone-prefix">+7</span>
+                    <input type="tel" id="phone" placeholder="9991234567" maxlength="10">
+                </div>
+                <div class="help-text">10 цифр после +7</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="example@mail.ru">
+            </div>
+            
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        
+        <div class="nav-links">
+            <p>Уже есть аккаунт?</p>
+            <a href="login.html">Войти</a>
+        </div>
+    </div>
+    
+    <script>
+    
+    document.getElementById('phone').addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+    });
+    </script>
+</body>
+</html>

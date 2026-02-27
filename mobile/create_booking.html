@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание заявки</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Новая заявка</h2>
+        
+        <div class="nav-buttons">
+            <a href="user_cabinet.html" class="nav-btn">← Назад</a>
+            <a href="login.html" class="nav-btn logout">🚪 Выйти</a>
+        </div>
+        
+        <form>
+            <!-- Помещение -->
+            <div class="form-group">
+                <label for="room">Помещение</label>
+                <select id="room" style="width: 300px; height: 55px; padding: 0 15px;">
+                    <option value="">-- Выберите помещение --</option>
+                    <option value="зал">Банкетный зал</option>
+                    <option value="ресторан">Ресторан</option>
+                    <option value="летняя веранда">Летняя веранда</option>
+                    <option value="закрытая веранда">Закрытая веранда</option>
+                </select>
+            </div>
+            
+            <!-- Дата -->
+            <div class="form-group">
+                <label for="date">Дата банкета</label>
+                <input type="text" id="date" placeholder="ДД.ММ.ГГГГ" maxlength="10">
+                <div class="help-text">Только будущие даты</div>
+            </div>
+            
+            <!-- Способ оплаты -->
+            <div class="form-group">
+                <label for="payment">Способ оплаты</label>
+                <select id="payment" style="width: 300px; height: 55px; padding: 0 15px;">
+                    <option value="">-- Выберите способ --</option>
+                    <option value="nal">Наличные</option>
+                    <option value="card">Банковская карта</option>
+                    <option value="beznal">Безналичный расчет</option>
+                </select>
+            </div>
+            
+            <button type="submit">Создать заявку</button>
+        </form>
+        
+        <!-- Подсказка -->
+        <div class="help-box">
+            <h4>Правила заполнения:</h4>
+            <ul>
+                <li>Дата в формате ДД.ММ.ГГГГ</li>
+                <li>Нельзя выбрать прошедшую дату</li>
+                <li>Статус новой заявки - "Новая"</li>
+            </ul>
+        </div>
+        
+        <div class="nav-links">
+            <a href="user_cabinet.html">← В личный кабинет</a>
+        </div>
+    </div>
+    
+    <script>
+    // Форматирование даты
+    document.getElementById('date').addEventListener('input', function(e) {
+        let value = this.value.replace(/[^\d]/g, '');
+        if (value.length >= 2 && value.length < 4) {
+            this.value = value.slice(0, 2) + '.' + value.slice(2);
+        } else if (value.length >= 4) {
+            this.value = value.slice(0, 2) + '.' + value.slice(2, 4) + '.' + value.slice(4, 8);
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+/* Подключение локального шрифта Oswald */
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Oswald';
+    src: url('../fonts/oswald/Oswald-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* Цветовая палитра */
+:root {
+    --gold: #DAA520;
+    --rose-dust: #FFDAB9;
+    --cream: #FFFDDO;
+    --crimson: #DC143C;
+    --dark-green: #006400;
+    --black: #000000;
+    --white: #FFFFFF;
+}
+
+/* Базовые сбросы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    background-color: var(--cream);
+    color: var(--black);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Заголовки */
+h1 {
+    font-size: 36px;
+    color: var(--crimson);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 18px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* Контейнер для форм */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-top: 5px solid var(--gold);
+}
+
+/* Стили для форм */
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--dark-green);
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--rose-dust);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Oswald', sans-serif;
+    transition: all 0.3s;
+    background-color: var(--white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.1);
+}
+
+/* Поле с паролем */
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--gold);
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: var(--crimson);
+}
+
+/* Кнопки */
+button, .btn {
+    background-color: var(--gold);
+    color: var(--white);
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'Oswald', sans-serif;
+    transition: all 0.3s;
+    width: 100%;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+button:hover, .btn:hover {
+    background-color: var(--crimson);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 20, 60, 0.3);
+}
+
+.btn-link {
+    background: none;
+    color: var(--gold);
+    padding: 0;
+    font-weight: 400;
+    text-transform: none;
+    font-size: 16px;
+    width: auto;
+}
+
+.btn-link:hover {
+    background: none;
+    color: var(--crimson);
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+/* Сообщения */
+.error-message {
+    color: var(--crimson);
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+.success-message {
+    color: var(--dark-green);
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.alert {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.alert-error {
+    background-color: rgba(220, 20, 60, 0.1);
+    border: 2px solid var(--crimson);
+    color: var(--crimson);
+}
+
+.alert-success {
+    background-color: rgba(0, 100, 0, 0.1);
+    border: 2px solid var(--dark-green);
+    color: var(--dark-green);
+}
+
+/* Ссылки */
+a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+}
+
+/* Навигационные ссылки */
+.nav-links {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rose-dust);
+}
+
+.nav-links p {
+    color: var(--dark-green);
+    font-size: 16px;
+}
+
+.nav-links a {
+    margin: 0 5px;
+    font-weight: 600;
+}
+
+/* Помощь текст */
+.help-text {
+    font-size: 12px;
+    color: var(--dark-green);
+    margin-top: 5px;
+    font-weight: 300;
+}
+
+/* ========== СТИЛИ ДЛЯ ТАБЛИЦ ========== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+/* Заголовки таблицы - всегда золотые */
+th {
+    background-color: var(--gold);
+    color: var(--white) !important;
+    font-weight: 600;
+    padding: 15px 12px;
+    text-align: left;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+/* Ссылки в заголовках таблицы */
+th a {
+    color: var(--white) !important;
+    text-decoration: none;
+    display: block;
+}
+
+th a:hover {
+    color: var(--white) !important;
+    text-decoration: underline;
+}
+
+/* Ячейки таблицы */
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--rose-dust);
+    font-size: 15px;
+    color: var(--black);
+}
+
+/* Строки таблицы при наведении */
+tr:hover {
+    background-color: rgba(255, 218, 185, 0.2);
+}
+
+/* Фильтры */
+.filters {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--gold);
+}
+
+.filters table {
+    margin: 0;
+    box-shadow: none;
+}
+
+.filters th {
+    background-color: transparent;
+    color: var(--dark-green) !important;
+    padding: 5px;
+}
+
+/* Слайдер */
+.slider-wrapper {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 3px solid var(--gold);
+}
+
+.slider-container {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.slide p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.slider-prev, .slider-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    font-size: 24px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.slider-prev {
+    left: 15px;
+}
+
+.slider-next {
+    right: 15px;
+}
+
+.slider-prev:hover, .slider-next:hover {
+    background: var(--crimson);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Статусы заявок */
+.status-new {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.status-assigned {
+    color: var(--dark-green);
+    font-weight: 600;
+}
+
+.status-completed {
+    color: var(--crimson);
+    font-weight: 600;
+}
+
+/* Стили для details (отзывы) */
+details {
+    background-color: var(--cream);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--rose-dust);
+}
+
+details summary {
+    color: var(--dark-green);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+details summary:hover {
+    color: var(--gold);
+}
+
+details p {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rose-dust);
+    color: var(--black);
+}
+
+/* Разделитель */
+hr {
+    border: none;
+    border-top: 2px solid var(--rose-dust);
+    margin: 25px 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .form-container {
+        margin: 20px auto;
+        padding: 25px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    h2 {
+        font-size: 22px;
+    }
+    
+    .slide img {
+        height: 250px;
+    }
+    
+    .slide p {
+        font-size: 16px;
+        padding: 10px;
+    }
+    
+    .slider-prev, .slider-next {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
